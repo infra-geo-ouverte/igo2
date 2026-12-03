@@ -1,5 +1,5 @@
 <igo-panel [title]="title()" [withHeader]="withHeader()">
-  <div #content [@showContent]="opened">
+  <div #content [@showContent]="opened()">
     <ng-content />
   </div>
 </igo-panel>
