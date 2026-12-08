@@ -89,18 +89,61 @@ Analytics
 
     .. line-block::
 
-        Permet de définir un fournisseur de service d'analyse et de statistiques.
-        NB.: Pour une application sans statistiques, simplement ne pas inclure ces configurations.
+        Permet d'activer le suivi d'analytics avec un provider dans les
+        fournisseurs de l'application. Les options du provider sont
+        facultatives et peuvent être lues depuis le ConfigService.
 
 Exemple
 
-	.. code:: json
+.. code:: json
 
-		"analytics": {
-			"provider": "matomo",
-			"url": "https://geoegl.msp.gouv.qc.ca/matomo/",
-			"id": "40"
+	"analytics": {
+		"matomo": {
+			"scriptUrl": "https://geoegl.msp.gouv.qc.ca/matomo.js",
+			"trackerUrl": "https://geoegl.msp.gouv.qc.ca/matomo.php",
+			"siteId": "40"
 		}
+	}
+
+Activer Matomo dans les fournisseurs de l'application :
+
+.. code:: typescript
+
+	providers: [
+		provideAnalytics(withMatomo())
+	]
+
+Les options passées directement à ``withMatomo`` remplacent celles du
+ConfigService :
+
+.. code:: typescript
+
+	provideAnalytics(
+		withMatomo({
+			scriptUrl: 'https://.../matomo.js',
+			trackerUrl: 'https://.../matomo.php',
+			siteId: '40'
+		})
+	)
+
+Umami peut être configuré de la même façon :
+
+.. code:: json
+
+	"analytics": {
+		"umami": {
+			"websiteId": "votre-website-id",
+			"scriptUrl": "https://cloud.umami.is/script.js",
+			"hostUrl": "https://cloud.umami.is"
+		}
+	}
+
+.. code:: typescript
+
+	provideAnalytics(withUmami())
+
+``scriptUrl`` est facultatif et utilise par défaut le script Umami Cloud.
+Pour activer plusieurs providers, les passer ensemble à ``provideAnalytics``.
 
 ***************
 Auth
@@ -1177,9 +1220,11 @@ Exemple complet config.json
                   "theme": "teal-theme",
                   "description": "Forêt ouverte est un portail de diffusion des données écoforestières du Gouvernement du Québec.",
                   "analytics": {
-                    "provider": "matomo",
-                    "url": "https://geoegl.msp.gouv.qc.ca/Visiteur",
-                    "id": "40"
+                    "matomo": {
+                      "scriptUrl": "https://geoegl.msp.gouv.qc.ca/matomo.js",
+                      "trackerUrl": "https://geoegl.msp.gouv.qc.ca/Visiteur.php",
+                      "siteId": "40"
+                    }
                   },
                   "hasSearchPointerSummary": true,
 

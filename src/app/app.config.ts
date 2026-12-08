@@ -22,6 +22,7 @@ import { provideAuthentification, withUserIgo } from '@igo2/auth';
 import { withMicrosoftSupport } from '@igo2/auth/microsoft';
 import { provideIcon } from '@igo2/common/icon';
 import { IgoCoreModule } from '@igo2/core';
+import { provideAnalytics, withMatomo } from '@igo2/core/analytics';
 import { ConfigService, provideConfig } from '@igo2/core/config';
 import { provideTranslation, withAsyncConfig } from '@igo2/core/language';
 import { RouteService } from '@igo2/core/route';
@@ -67,6 +68,7 @@ export const appConfig: ApplicationConfig = {
       default: environment.igo,
       path: './config/config.json'
     }),
+    provideAnalytics(withMatomo()),
     provideTranslation(withAsyncConfig()),
     provideAuthentification(
       {},
