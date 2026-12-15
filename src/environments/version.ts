@@ -7,6 +7,6 @@ import { Version, version as libVersion } from '@igo2/core/config';
 
 export const version: Version = {
   ...libVersion,
-  app: '21.0.1-next.3',
-  releaseDateApp: 1796311259278
+  app: '21.0.1-next.4',
+  releaseDateApp: 1797342973708
 };
