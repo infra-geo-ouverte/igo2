@@ -9,8 +9,8 @@
     {
       "type": "Feature",
       "properties": {
-        "url": "https:\/\/geoegl.msp.gouv.qc.ca\/ws\/mffpecofor.fcgi",
-        "name": "lsat_mos2012"
+        "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq",
+        "name": "evenements"
       },
       "geometry": {
         "type": "Polygon",
@@ -55,8 +55,8 @@
     {
       "type": "Feature",
       "properties": {
-        "url": "https:\/\/geoegl.msp.gouv.qc.ca\/ws\/mffpecofor.fcgi",
-        "name": "lsat_mos1986"
+        "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq",
+        "name": "villagerelais"
       },
       "geometry": {
         "type": "Polygon",

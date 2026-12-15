@@ -45,7 +45,7 @@
   "regex": {
     "geoservice": [
       {
-        "url": "https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi",
+        "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq",
         "type": "wms",
         "propertiesForLayerName": ["name"]
       }

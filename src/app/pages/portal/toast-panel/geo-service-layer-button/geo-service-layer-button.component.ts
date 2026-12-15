@@ -18,6 +18,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { StopPropagationDirective } from '@igo2/common/stop-propagation';
 import { IgoLanguageModule } from '@igo2/core/language';
 import {
+  AnyDataSourceOptions,
   Feature,
   GeoServiceDefinition,
   IgoMap,
@@ -81,7 +82,7 @@ export class GeoServiceLayerButtonComponent {
       geoService
     );
     return {
-      id: generateIdFromSourceOptions(sourceOptions.sourceOptions),
+      id: generateIdFromSourceOptions(sourceOptions),
       sourceOptions
     };
   });
@@ -115,7 +116,7 @@ export class GeoServiceLayerButtonComponent {
 
     this.loading.set(true);
     this.layerService
-      .createAsyncLayer(potentialLayer.sourceOptions)
+      .createAsyncLayer(potentialLayer)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (layer) => {
@@ -151,7 +152,7 @@ export class GeoServiceLayerButtonComponent {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     properties: any,
     geoService: ExtendedGeoServiceDefinition
-  ) {
+  ): AnyDataSourceOptions {
     const keys = Object.keys(properties);
     const propertiesForLayerName = keys.filter((key) =>
       geoService.propertiesForLayerName.includes(key)
@@ -170,15 +171,13 @@ export class GeoServiceLayerButtonComponent {
       appliedLayerName = undefined;
     }
     return ObjectUtils.removeUndefined({
-      sourceOptions: {
-        type: geoService.type || 'wms',
-        url,
-        optionsFromCapabilities: true,
-        optionsFromApi: true,
-        params: {
-          LAYERS: appliedLayerName,
-          LAYER: arcgisLayerName
-        }
+      type: geoService.type || 'wms',
+      url,
+      optionsFromCapabilities: true,
+      optionsFromApi: true,
+      params: {
+        LAYERS: appliedLayerName,
+        LAYER: arcgisLayerName
       }
     });
   }
