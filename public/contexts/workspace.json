@@ -129,6 +129,7 @@
           "maxFeatures": 5001,
           "outputFormat": "geojson"
         },
+        "sourceFields": [{ "name": "orgresp", "alias": "Organisme" }],
 
         "ogcFilters": {
           "enabled": true,
@@ -137,7 +138,7 @@
           "filters": {
             "operator": "PropertyIsEqualTo",
             "propertyName": "orgresp",
-            "expression": "Bell"
+            "expression": "Télébec"
           },
           "pushButtons": {
             "groups": [
@@ -149,21 +150,21 @@
                 "logical": "Or",
                 "selectors": [
                   {
-                    "title": "Bell",
+                    "title": "Télébec",
                     "enabled": true,
                     "filters": {
                       "operator": "PropertyIsEqualTo",
                       "propertyName": "orgresp",
-                      "expression": "Bell"
+                      "expression": "Télébec"
                     }
                   },
                   {
-                    "title": "MTQ",
+                    "title": "MTMD",
                     "enabled": false,
                     "filters": {
                       "operator": "PropertyIsEqualTo",
                       "propertyName": "orgresp",
-                      "expression": "MTQ"
+                      "expression": "MTMD"
                     }
                   }
                 ]
