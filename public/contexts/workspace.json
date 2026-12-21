@@ -45,10 +45,8 @@
     {
       "title": "WMS with underlying WFS params",
       "visible": true,
-      "maxResolution": 1200,
       "workspace": {
         "enabled": true,
-        "maxResolution": 400,
         "queryOptions": {
           "mapQueryOnOpenTab": true,
           "tabQuery": true
@@ -68,6 +66,10 @@
           "fieldNameGeometry": "geometry",
           "maxFeatures": 5000,
           "outputFormat": "geojson"
+        },
+        "ogcFilters": {
+          "enabled": true,
+          "editable": true
         }
       }
     },
