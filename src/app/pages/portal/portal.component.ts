@@ -1350,7 +1350,7 @@ export class PortalComponent implements OnInit, OnDestroy {
                   .all()
                   .find((e) => e.position === i);
                 stop.text = coord;
-                stop.coordinates = coord.split(',');
+                stop.coordinates = coord.split(',').map(Number);
                 this.directionState.stopsStore.update(stop);
               });
             }, this.directionState.debounceTime * 1.25); // this delay is due to the default component debounce time
